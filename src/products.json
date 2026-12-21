@@ -1,0 +1,698 @@
+[
+  {
+    "id": "pink-shirt",
+    "name": "Ros\u00e9 Relaxed Cotton Shirt",
+    "category": "Clothing",
+    "price": 899,
+    "originalPrice": 1499,
+    "tile": 0,
+    "description": "A relaxed silhouette in joyful coral pink. Style it tucked in or layered for an effortless everyday look.",
+    "tag": "New arrival",
+    "color": "Coral pink",
+    "swatch": "#e98595",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sku": "ZUM-PINK-SHIRT",
+    "colors": [
+      {
+        "name": "Coral pink",
+        "hex": "#e98595",
+        "variantTile": null
+      },
+      {
+        "name": "Lilac",
+        "hex": "#c6abd7",
+        "variantTile": 0
+      },
+      {
+        "name": "Ivory white",
+        "hex": "#f6f0e4",
+        "variantTile": 8
+      }
+    ],
+    "reviewDemo": {
+      "distribution": {
+        "5": 18,
+        "4": 4,
+        "3": 1,
+        "2": 1,
+        "1": 0
+      },
+      "examples": [
+        {
+          "rating": 5,
+          "headline": "Love the colour",
+          "body": "Example review text showing how a customer could describe the colour and styling."
+        },
+        {
+          "rating": 4,
+          "headline": "A lovely everyday find",
+          "body": "Example review text showing where feedback about fit and everyday use would appear."
+        },
+        {
+          "rating": 5,
+          "headline": "Happy with my choice",
+          "body": "Example review text showing how product feedback will be displayed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "wide-leg",
+    "name": "Cloud Nine Wide Leg Jeans",
+    "category": "Jeans",
+    "price": 1499,
+    "originalPrice": 2299,
+    "tile": 1,
+    "description": "A classic blue wash with a relaxed wide-leg shape that pairs with your favourite tops.",
+    "tag": "Trending",
+    "color": "Classic blue",
+    "swatch": "#7196b7",
+    "sizes": [
+      "26",
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "sku": "ZUM-WIDE-LEG",
+    "colors": [
+      {
+        "name": "Classic blue",
+        "hex": "#7196b7",
+        "variantTile": null
+      },
+      {
+        "name": "Black denim",
+        "hex": "#313035",
+        "variantTile": 1
+      }
+    ],
+    "reviewDemo": {
+      "distribution": {
+        "5": 18,
+        "4": 4,
+        "3": 1,
+        "2": 1,
+        "1": 0
+      },
+      "examples": [
+        {
+          "rating": 5,
+          "headline": "Love the colour",
+          "body": "Example review text showing how a customer could describe the colour and styling."
+        },
+        {
+          "rating": 4,
+          "headline": "A lovely everyday find",
+          "body": "Example review text showing where feedback about fit and everyday use would appear."
+        },
+        {
+          "rating": 5,
+          "headline": "Happy with my choice",
+          "body": "Example review text showing how product feedback will be displayed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "rose-bag",
+    "name": "The Rosy Shoulder Bag",
+    "category": "Bags",
+    "price": 1299,
+    "originalPrice": 1899,
+    "tile": 2,
+    "description": "A structured rose-pink shoulder bag to brighten your everyday outfits.",
+    "tag": "Bestseller",
+    "color": "Rose pink",
+    "swatch": "#dc91af",
+    "sizes": [
+      "One size"
+    ],
+    "sku": "ZUM-ROSE-BAG",
+    "colors": [
+      {
+        "name": "Rose pink",
+        "hex": "#dc91af",
+        "variantTile": null
+      },
+      {
+        "name": "Ivory cream",
+        "hex": "#eee5d6",
+        "variantTile": 2
+      }
+    ],
+    "reviewDemo": {
+      "distribution": {
+        "5": 18,
+        "4": 4,
+        "3": 1,
+        "2": 1,
+        "1": 0
+      },
+      "examples": [
+        {
+          "rating": 5,
+          "headline": "Love the colour",
+          "body": "Example review text showing how a customer could describe the colour and styling."
+        },
+        {
+          "rating": 4,
+          "headline": "A lovely everyday find",
+          "body": "Example review text showing where feedback about fit and everyday use would appear."
+        },
+        {
+          "rating": 5,
+          "headline": "Happy with my choice",
+          "body": "Example review text showing how product feedback will be displayed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "floral-dress",
+    "name": "Sunshine Floral Midi Dress",
+    "category": "Clothing",
+    "price": 1599,
+    "originalPrice": 2499,
+    "tile": 3,
+    "description": "A charming floral print and breezy midi silhouette for sunny-day styling.",
+    "tag": "New arrival",
+    "color": "Cream floral",
+    "swatch": "#efdfc2",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sku": "ZUM-FLORAL-DRESS",
+    "colors": [
+      {
+        "name": "Cream floral",
+        "hex": "#efdfc2",
+        "variantTile": null
+      },
+      {
+        "name": "Blue floral",
+        "hex": "#a8c5db",
+        "variantTile": 3
+      }
+    ],
+    "reviewDemo": {
+      "distribution": {
+        "5": 18,
+        "4": 4,
+        "3": 1,
+        "2": 1,
+        "1": 0
+      },
+      "examples": [
+        {
+          "rating": 5,
+          "headline": "Love the colour",
+          "body": "Example review text showing how a customer could describe the colour and styling."
+        },
+        {
+          "rating": 4,
+          "headline": "A lovely everyday find",
+          "body": "Example review text showing where feedback about fit and everyday use would appear."
+        },
+        {
+          "rating": 5,
+          "headline": "Happy with my choice",
+          "body": "Example review text showing how product feedback will be displayed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "indigo-jeans",
+    "name": "Everyday Indigo Straight Jeans",
+    "category": "Jeans",
+    "price": 1399,
+    "originalPrice": 1999,
+    "tile": 4,
+    "description": "An understated deep-indigo wash in an adaptable straight-leg silhouette.",
+    "tag": "Trending",
+    "color": "Deep indigo",
+    "swatch": "#345375",
+    "sizes": [
+      "26",
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "sku": "ZUM-INDIGO-JEANS",
+    "colors": [
+      {
+        "name": "Deep indigo",
+        "hex": "#345375",
+        "variantTile": null
+      },
+      {
+        "name": "Light blue",
+        "hex": "#9bb8d1",
+        "variantTile": 4
+      }
+    ],
+    "reviewDemo": {
+      "distribution": {
+        "5": 18,
+        "4": 4,
+        "3": 1,
+        "2": 1,
+        "1": 0
+      },
+      "examples": [
+        {
+          "rating": 5,
+          "headline": "Love the colour",
+          "body": "Example review text showing how a customer could describe the colour and styling."
+        },
+        {
+          "rating": 4,
+          "headline": "A lovely everyday find",
+          "body": "Example review text showing where feedback about fit and everyday use would appear."
+        },
+        {
+          "rating": 5,
+          "headline": "Happy with my choice",
+          "body": "Example review text showing how product feedback will be displayed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "canvas-tote",
+    "name": "Weekend Canvas Tote",
+    "category": "Bags",
+    "price": 599,
+    "originalPrice": 999,
+    "tile": 5,
+    "description": "An easy carryall in ivory canvas with playful pink handles.",
+    "tag": "Bestseller",
+    "color": "Ivory & pink",
+    "swatch": "#e9d8be",
+    "sizes": [
+      "One size"
+    ],
+    "sku": "ZUM-CANVAS-TOTE",
+    "colors": [
+      {
+        "name": "Ivory & pink",
+        "hex": "#e9d8be",
+        "variantTile": null
+      },
+      {
+        "name": "Beige & navy",
+        "hex": "#c7b69a",
+        "variantTile": 5
+      }
+    ],
+    "reviewDemo": {
+      "distribution": {
+        "5": 18,
+        "4": 4,
+        "3": 1,
+        "2": 1,
+        "1": 0
+      },
+      "examples": [
+        {
+          "rating": 5,
+          "headline": "Love the colour",
+          "body": "Example review text showing how a customer could describe the colour and styling."
+        },
+        {
+          "rating": 4,
+          "headline": "A lovely everyday find",
+          "body": "Example review text showing where feedback about fit and everyday use would appear."
+        },
+        {
+          "rating": 5,
+          "headline": "Happy with my choice",
+          "body": "Example review text showing how product feedback will be displayed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "lavender-knit",
+    "name": "Lilac Everyday Knit Top",
+    "category": "Clothing",
+    "price": 799,
+    "originalPrice": 1199,
+    "tile": 6,
+    "description": "A soft lavender-coloured knitted top with a clean, casual silhouette.",
+    "tag": "New arrival",
+    "color": "Lavender",
+    "swatch": "#c9acd9",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "sku": "ZUM-LAVENDER-KNIT",
+    "colors": [
+      {
+        "name": "Lavender",
+        "hex": "#c9acd9",
+        "variantTile": null
+      },
+      {
+        "name": "Rose pink",
+        "hex": "#df9fb7",
+        "variantTile": 6
+      }
+    ],
+    "reviewDemo": {
+      "distribution": {
+        "5": 18,
+        "4": 4,
+        "3": 1,
+        "2": 1,
+        "1": 0
+      },
+      "examples": [
+        {
+          "rating": 5,
+          "headline": "Love the colour",
+          "body": "Example review text showing how a customer could describe the colour and styling."
+        },
+        {
+          "rating": 4,
+          "headline": "A lovely everyday find",
+          "body": "Example review text showing where feedback about fit and everyday use would appear."
+        },
+        {
+          "rating": 5,
+          "headline": "Happy with my choice",
+          "body": "Example review text showing how product feedback will be displayed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "caramel-bag",
+    "name": "Caramel Crossbody Bag",
+    "category": "Bags",
+    "price": 1099,
+    "originalPrice": 1699,
+    "tile": 7,
+    "description": "An everyday structured crossbody in a warm caramel shade, designed to pair with casual and dressy looks.",
+    "tag": "Trending",
+    "color": "Caramel tan",
+    "swatch": "#ac7954",
+    "sizes": [
+      "One size"
+    ],
+    "sku": "ZUM-CARAMEL-BAG",
+    "colors": [
+      {
+        "name": "Caramel tan",
+        "hex": "#ac7954",
+        "variantTile": null
+      },
+      {
+        "name": "Dark brown",
+        "hex": "#694438",
+        "variantTile": 7
+      }
+    ],
+    "reviewDemo": {
+      "distribution": {
+        "5": 18,
+        "4": 4,
+        "3": 1,
+        "2": 1,
+        "1": 0
+      },
+      "examples": [
+        {
+          "rating": 5,
+          "headline": "Love the colour",
+          "body": "Example review text showing how a customer could describe the colour and styling."
+        },
+        {
+          "rating": 4,
+          "headline": "A lovely everyday find",
+          "body": "Example review text showing where feedback about fit and everyday use would appear."
+        },
+        {
+          "rating": 5,
+          "headline": "Happy with my choice",
+          "body": "Example review text showing how product feedback will be displayed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "rose-headphones",
+    "name": "Studio Wireless Headphones",
+    "category": "Electronics",
+    "price": 1499,
+    "originalPrice": 2499,
+    "tile": 8,
+    "description": "A soft pink wireless headphone concept for music, calls and everyday listening.",
+    "tag": "New arrival",
+    "color": "Blush pink",
+    "swatch": "#e8a8be",
+    "sizes": [
+      "One size"
+    ],
+    "sku": "ZUM-ROSE-HEADPHONES",
+    "colors": [
+      {
+        "name": "Blush pink",
+        "hex": "#e8a8be",
+        "variantTile": null
+      }
+    ],
+    "reviewDemo": {
+      "distribution": {
+        "5": 9,
+        "4": 3,
+        "3": 1,
+        "2": 0,
+        "1": 0
+      },
+      "examples": [
+        {
+          "rating": 5,
+          "headline": "Example product feedback",
+          "body": "Illustrative review content for design preview only."
+        }
+      ]
+    }
+  },
+  {
+    "id": "rose-watch",
+    "name": "Luna Rose Gold Watch",
+    "category": "Watches",
+    "price": 1299,
+    "originalPrice": 1999,
+    "tile": 9,
+    "description": "A refined rose gold timepiece with a minimal cream dial.",
+    "tag": "Trending",
+    "color": "Rose gold",
+    "swatch": "#c79a84",
+    "sizes": [
+      "One size"
+    ],
+    "sku": "ZUM-ROSE-WATCH",
+    "colors": [
+      {
+        "name": "Rose gold",
+        "hex": "#c79a84",
+        "variantTile": null
+      }
+    ],
+    "reviewDemo": {
+      "distribution": {
+        "5": 9,
+        "4": 3,
+        "3": 1,
+        "2": 0,
+        "1": 0
+      },
+      "examples": [
+        {
+          "rating": 5,
+          "headline": "Example product feedback",
+          "body": "Illustrative review content for design preview only."
+        }
+      ]
+    }
+  },
+  {
+    "id": "cloud-sneakers",
+    "name": "Cloud Walk Sneakers",
+    "category": "Footwear",
+    "price": 1199,
+    "originalPrice": 1899,
+    "tile": 10,
+    "description": "Easy everyday sneakers in a fresh white and blush colour palette.",
+    "tag": "New arrival",
+    "color": "White & blush",
+    "swatch": "#f1e1e2",
+    "sizes": [
+      "UK 5",
+      "UK 6",
+      "UK 7",
+      "UK 8"
+    ],
+    "sku": "ZUM-CLOUD-SNEAKERS",
+    "colors": [
+      {
+        "name": "White & blush",
+        "hex": "#f1e1e2",
+        "variantTile": null
+      }
+    ],
+    "reviewDemo": {
+      "distribution": {
+        "5": 9,
+        "4": 3,
+        "3": 1,
+        "2": 0,
+        "1": 0
+      },
+      "examples": [
+        {
+          "rating": 5,
+          "headline": "Example product feedback",
+          "body": "Illustrative review content for design preview only."
+        }
+      ]
+    }
+  },
+  {
+    "id": "glow-skincare",
+    "name": "Daily Glow Skincare Set",
+    "category": "Beauty",
+    "price": 999,
+    "originalPrice": 1599,
+    "tile": 11,
+    "description": "An illustrative skincare set; verified ingredient and usage details will be added by the retailer.",
+    "tag": "Trending",
+    "color": "Blush",
+    "swatch": "#e7b0bb",
+    "sizes": [
+      "One size"
+    ],
+    "sku": "ZUM-GLOW-SKINCARE",
+    "colors": [
+      {
+        "name": "Blush",
+        "hex": "#e7b0bb",
+        "variantTile": null
+      }
+    ],
+    "reviewDemo": {
+      "distribution": {
+        "5": 9,
+        "4": 3,
+        "3": 1,
+        "2": 0,
+        "1": 0
+      },
+      "examples": [
+        {
+          "rating": 5,
+          "headline": "Example product feedback",
+          "body": "Illustrative review content for design preview only."
+        }
+      ]
+    }
+  },
+  {
+    "id": "home-comfort",
+    "name": "Soft Living D\u00e9cor Set",
+    "category": "Home & Kitchen",
+    "price": 1499,
+    "originalPrice": 2299,
+    "tile": 12,
+    "description": "A calming decorative combination of ceramic vase and neutral cushions.",
+    "tag": "New arrival",
+    "color": "Sage & cream",
+    "swatch": "#a8b7a6",
+    "sizes": [
+      "One size"
+    ],
+    "sku": "ZUM-HOME-COMFORT",
+    "colors": [
+      {
+        "name": "Sage & cream",
+        "hex": "#a8b7a6",
+        "variantTile": null
+      }
+    ],
+    "reviewDemo": {
+      "distribution": {
+        "5": 9,
+        "4": 3,
+        "3": 1,
+        "2": 0,
+        "1": 0
+      },
+      "examples": [
+        {
+          "rating": 5,
+          "headline": "Example product feedback",
+          "body": "Illustrative review content for design preview only."
+        }
+      ]
+    }
+  },
+  {
+    "id": "play-controller",
+    "name": "Play Wireless Controller",
+    "category": "Gaming",
+    "price": 1599,
+    "originalPrice": 2399,
+    "tile": 13,
+    "description": "A colourful controller concept for your gaming setup. Confirm compatibility in the final catalogue.",
+    "tag": "Trending",
+    "color": "Lavender",
+    "swatch": "#b8a5d8",
+    "sizes": [
+      "One size"
+    ],
+    "sku": "ZUM-PLAY-CONTROLLER",
+    "colors": [
+      {
+        "name": "Lavender",
+        "hex": "#b8a5d8",
+        "variantTile": null
+      }
+    ],
+    "reviewDemo": {
+      "distribution": {
+        "5": 9,
+        "4": 3,
+        "3": 1,
+        "2": 0,
+        "1": 0
+      },
+      "examples": [
+        {
+          "rating": 5,
+          "headline": "Example product feedback",
+          "body": "Illustrative review content for design preview only."
+        }
+      ]
+    }
+  }
+]

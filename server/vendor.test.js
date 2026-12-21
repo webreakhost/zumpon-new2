@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import {createServer} from './index.js';
+test('vendor lifecycle, upload ownership, approval gating, order isolation, stock, suspension and persistence',async()=>{
+ const dir=mkdtempSync(path.join(tmpdir(),'zumpon-vendors-')),dbPath=path.join(dir,'store.sqlite');let server,base;
+ const admin={email:'admin@example.test',password:'VendorAdminTest123!'};
+ async function start(){server=createServer({dbPath,admin});await new Promise(r=>server.listen(0,'127.0.0.1',r));base='http://127.0.0.1:'+server.address().port}
+ const req=async(route,method='GET',body,cookie='',status=200)=>{const r=await fetch(base+'/api/'+route,{method,headers:{cookie,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});const data=await r.json();assert.equal(r.status,status,route+': '+JSON.stringify(data));return {data,cookie:r.headers.get('set-cookie')?.split(';')[0]}};
+ const register=(email,shopName)=>({email,shopName,contactName:'Seller',phone:'9999999999',city:'Delhi',state:'Delhi',gstin:'',password:'VendorTest123!'});
+ try{await start();const ac=(await req('auth/login','POST',admin)).cookie;
+ const vc=(await req('auth/vendor-register','POST',register('vendor1@example.test','Vendor One'),'',201)).cookie;
+ const vc2=(await req('auth/vendor-register','POST',register('vendor2@example.test','Vendor Two'),'',201)).cookie;
+ const v=(await req('vendor/state','GET',null,vc)).data.vendor,v2=(await req('vendor/state','GET',null,vc2)).data.vendor;
+ assert.equal(v.status,'Pending');await req('admin/state','GET',null,vc,403);
+ await req('vendor/state','GET',null,'',401);await req('dashboard','GET',null,vc,403);
+ const imageBody={name:'photo.png',data:'data:image/png;base64,'+readFileSync(new URL('../public/favicon.png',import.meta.url)).toString('base64')};
+ await req('vendor/media','POST',imageBody,vc,403);
+ await req('admin/vendors','PUT',{id:v.id,status:'Approved',note:'Reviewed'},ac);
+ await req('admin/vendors','PUT',{id:v2.id,status:'Approved',note:''},ac);
+ const photo=(await req('vendor/media','POST',imageBody,vc,201)).data.url;
+ assert.equal((await req('vendor/state','GET',null,vc2)).data.media.length,0);
+ const category=(await req('vendor/state','GET',null,vc)).data.categories.find(c=>c.path==='/men/jeans/baggy/');
+ const item={name:'Vendor Indigo Jeans',slug:'vendor-indigo-jeans',sku:'VENDOR-ONE-001',categoryId:category.id,brandId:'',image:photo,price:999,originalPrice:1299,stock:10,sizes:['M'],colors:[{name:'Blue',hex:'#173d70'}],description:'Indigo relaxed fit jeans.',moderation:'Pending',status:'Active',vendorId:v2.id};
+ await req('vendor/products','PUT',{...item,sku:'VENDOR-TWO-001'},vc2,400);
+ const p=(await req('vendor/products','PUT',item,vc)).data.products[0];
+ assert.equal(p.vendorId,v.id);assert.equal(p.status,'Draft');assert.equal(p.moderation,'Pending');
+ assert.equal((await fetch(base+'/product/vendor-indigo-jeans/')).status,404);
+ assert.ok(!(await req('products')).data.some(x=>x.id===p.id));
+ await req('vendor/products','PUT',{...item,id:p.id},vc2,404);await req('vendor/stock','PUT',{id:p.id,stock:100},vc2,404);
+ await req('admin/vendor-products','PUT',{id:p.id,moderation:'Approved',note:''},vc,403);
+ await req('admin/vendor-products','PUT',{id:p.id,moderation:'Approved',note:'Verified listing'},ac);
+ const pub=(await req('products/'+p.id)).data;assert.equal(pub.seller,'Vendor One');assert.equal(pub.vendorId,undefined);
+ assert.equal((await fetch(base+'/product/vendor-indigo-jeans/')).status,200);
+ assert.ok((await (await fetch(base+'/sitemap.xml')).text()).includes('/product/vendor-indigo-jeans/'));
+ await req('vendor/stock','PUT',{id:p.id,stock:8},vc);assert.equal((await req('products/'+p.id)).data.stock,8);
+ const cc=(await req('auth/signup','POST',{name:'Customer',email:'customer@example.test',password:'CustomerTest123!'},'',201)).cookie;
+ await req('vendor/state','GET',null,cc,403);
+ const other=(await req('products')).data.find(x=>x.id!==p.id);
+ const order=(await req('orders','POST',{items:[{id:p.id,size:'M',color:'Blue',quantity:2},{id:other.id,size:other.sizes[0],color:other.colors[0].name,quantity:1}],requestId:'vendor-mixed-order',customer:{name:'Customer',email:'customer@example.test',address:'Test address',city:'Delhi',state:'Delhi',phone:'9999999999',pin:'110001',payment:'cod'}},cc,201)).data;
+ const vorder=(await req('vendor/state','GET',null,vc)).data.orders[0];assert.equal(vorder.id,order.id);assert.equal(vorder.items.length,1);assert.equal(vorder.gross,1998);assert.equal(vorder.shippingAddress,undefined);assert.equal((await req('vendor/state','GET',null,vc2)).data.orders.length,0);
+ await req('vendor/products','DELETE',{id:p.id},vc,409);
+ await req('vendor/products','PUT',{...item,id:p.id,stock:6,description:'Revised description'},vc);assert.equal((await fetch(base+'/product/vendor-indigo-jeans/')).status,404);
+ await req('admin/vendor-products','PUT',{id:p.id,moderation:'Rejected',note:'Add more details'},ac);assert.equal((await req('vendor/state','GET',null,vc)).data.products[0].reviewNote,'Add more details');
+ await req('admin/vendor-products','PUT',{id:p.id,moderation:'Approved',note:''},ac);
+ await req('admin/vendors','PUT',{id:v.id,status:'Suspended',note:'Review account'},ac);assert.equal((await fetch(base+'/product/vendor-indigo-jeans/')).status,404);await req('vendor/stock','PUT',{id:p.id,stock:100},vc,403);
+ await req('admin/vendors','PUT',{id:v.id,status:'Approved',note:''},ac);
+ for(const route of ['/vendor/','/vendor/login/','/vendor/register/','/vendor/dashboard/']){const r=await fetch(base+route);assert.equal(r.status,200);assert.ok((await r.text()).includes('noindex,follow'))}
+ assert.ok(!(await (await fetch(base+'/sitemap.xml')).text()).includes('/vendor/dashboard/'));
+ await new Promise(r=>server.close(r));await start();const login=(await req('auth/vendor-login','POST',{email:'vendor1@example.test',password:'VendorTest123!'})).cookie;const persisted=(await req('vendor/state','GET',null,login)).data;assert.equal(persisted.products[0].stock,6);assert.equal(persisted.orders[0].gross,1998);assert.equal((await fetch(base+photo)).status,200);
+ }finally{if(server?.listening)await new Promise(r=>server.close(r));rmSync(dir,{recursive:true,force:true})}
+});

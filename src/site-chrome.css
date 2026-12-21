@@ -1,0 +1,40 @@
+/* Single shared header/footer layout for React, Vite preview, and server-rendered pages.
+   Keep selectors scoped so dashboard and storefront component styles cannot override layout. */
+.seo-top,.seo-header,.seo-footer{box-sizing:border-box;width:100%;max-width:100%;flex:none;visibility:visible;opacity:1;position:relative;font-family:Inter,Arial,sans-serif;line-height:1.4}
+.seo-top *, .seo-header *, .seo-footer *{box-sizing:border-box}
+.seo-header,.seo-footer{display:block;overflow:visible}
+.seo-shell{width:min(1370px,calc(100% - 64px));max-width:1370px;margin-inline:auto}
+.seo-top{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--footer,#382638);color:#fff;padding:8px max(16px,calc((100% - 1370px)/2));font-size:11px;font-weight:650}
+.seo-top a{color:#fff;text-decoration:none;white-space:nowrap}
+.seo-top a:hover{color:#ffc4dd}
+.seo-header{background:#fff;color:#302235;border-bottom:1px solid #efdee8;box-shadow:0 3px 12px #44223c0b}
+.seo-main-head{display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:86px;padding-block:12px}
+.seo-header .seo-logo,.seo-footer .seo-logo{display:inline-flex;align-items:center;flex-shrink:0;text-decoration:none;line-height:1;letter-spacing:-1.5px;font-weight:850;font-size:32px;color:inherit;max-width:100%}
+.seo-header .seo-logo img{display:block;width:clamp(130px,14vw,190px);height:auto;max-width:100%;object-fit:contain}
+.seo-header .seo-logo span,.seo-nav a[aria-current=page],.seo-nav a:hover{color:var(--chrome-accent,#dc2675)}
+.seo-global-search{display:flex;flex:1 1 360px;min-width:0;background:#fbf6f9;border:1px solid #eadbe5;border-radius:10px;padding:4px;align-items:stretch;gap:4px}
+.seo-global-search input{min-width:0;width:100%;flex:1;background:transparent;border:0;padding:11px 12px;font:inherit;font-size:13px;color:#302235}
+.seo-global-search button{display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;border:0;border-radius:7px;padding:10px 18px;background:var(--chrome-accent,#dc2675);color:#fff;font:inherit;font-size:13px;font-weight:700}
+.seo-global-search button:hover{filter:brightness(.92)}
+.seo-actions{display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-shrink:0;min-width:0}
+.seo-actions a{display:inline-flex;align-items:center;color:#342437;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+.seo-actions a:hover{color:var(--chrome-accent,#dc2675)}
+.seo-nav{display:flex;align-items:center;gap:22px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;white-space:nowrap;padding-block:11px 14px}
+.seo-nav a{display:block;position:relative;flex-shrink:0;white-space:nowrap;color:#3a2a3b;text-decoration:none;font-size:13px;font-weight:700;padding:2px 0}
+.seo-nav a[aria-current=page]{box-shadow:0 2px var(--chrome-accent,#dc2675)}
+.seo-header a:focus-visible,.seo-footer a:focus-visible,.seo-top a:focus-visible,.seo-global-search input:focus-visible,.seo-global-search button:focus-visible{outline:2px solid #e94b91;outline-offset:3px}
+.seo-footer{color:#f7eaf1;background:var(--footer,#382638);padding:36px 0 18px;clear:both}
+.seo-footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:26px;align-items:start}
+.seo-footer-grid>div{min-width:0;overflow-wrap:anywhere}
+.seo-footer .seo-logo{margin-bottom:14px;color:#fff}
+.seo-footer .seo-logo img{width:165px;max-width:100%;height:auto;object-fit:contain;display:block;background:#fff;padding:8px 10px;border-radius:9px}
+.seo-footer p{font-size:13px;line-height:1.7;color:#e5d5e0;margin:0 0 8px}
+.seo-footer h3{font-size:14px;font-weight:750;margin:0 0 10px;color:#fff}
+.seo-footer-grid>div:not(:first-child) a{display:block;font-size:13px;line-height:1.6;padding:3px 0;color:#f0dce8;text-decoration:none}
+.seo-footer a:hover{color:#ffc4dd;text-decoration:underline}
+.seo-social{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.seo-social a{display:inline-flex;color:#f6dce9;text-decoration:none;font-size:12px}
+.seo-footer-bottom{border-top:1px solid #ffffff30;margin-top:25px;padding-top:15px;font-size:11px;color:#ebd8e5}
+@media(max-width:1100px){.seo-shell{width:calc(100% - 36px)}.seo-main-head{gap:16px}.seo-actions{gap:10px}.seo-actions a{font-size:12px}}
+@media(max-width:700px){.seo-shell{width:calc(100% - 26px)}.seo-top{padding:8px 13px;justify-content:center;text-align:center}.seo-top span:first-child,.seo-top a{display:none}.seo-main-head{display:grid;grid-template-columns:minmax(0,1fr) auto;min-height:0;gap:10px;padding-block:13px}.seo-header .seo-logo img{width:125px}.seo-actions{gap:8px;flex-wrap:wrap;justify-content:flex-end}.seo-actions a{font-size:11px}.seo-global-search{grid-row:2;grid-column:1/-1;width:100%;min-width:0}.seo-global-search button{padding:9px 13px}.seo-global-search input{font-size:12px;padding:9px}.seo-nav{gap:16px;padding-block:8px 13px}.seo-nav a{font-size:12px}.seo-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.seo-footer-grid>div:first-child{grid-column:1/-1}.seo-footer{padding-top:28px}}
+@media(max-width:350px){.seo-header .seo-logo img{width:105px}.seo-actions{gap:6px}.seo-actions a{font-size:10px}}

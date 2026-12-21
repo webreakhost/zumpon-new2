@@ -1,0 +1,61 @@
+import os
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH') or None,args=['--no-sandbox'])
+ page=b.new_page(viewport={'width':1440,'height':1000});errors=[]
+ page.on('pageerror',lambda e:errors.append(str(e)))
+ base='http://localhost:3137/'
+ page.goto(base+'signup/')
+ page.get_by_label('Full name',exact=True).fill('Browser Customer')
+ page.get_by_label('Email address',exact=True).fill('browser@example.test')
+ page.get_by_label('Password',exact=True).fill('BrowserCustomer123!')
+ page.get_by_label('Confirm password',exact=True).fill('BrowserCustomer123!')
+ page.get_by_role('button',name='Create account',exact=True).click()
+ page.get_by_role('heading',name='Hello, Browser!').wait_for()
+ page.goto(base+'product/rose-relaxed-cotton-shirt/')
+ if page.locator('h1').first.inner_text()=='Page not found':
+  page.goto(base+'product/pink-shirt/')
+ page.get_by_role('heading',name='Rosé Relaxed Cotton Shirt').wait_for()
+ page.get_by_role('button',name='M',exact=True).click()
+ page.get_by_role('button',name='Add to bag').click()
+ page.get_by_role('button',name='Proceed to checkout').click()
+ for label,val in [('Full name','Browser Customer'),('Email address','browser@example.test'),('Mobile number','9999999999'),('House / building / street','Example address'),('City','Delhi'),('PIN code','110001')]:
+  page.get_by_label(label,exact=False).fill(val)
+ page.get_by_label('State / UT').select_option('Delhi')
+ page.get_by_role('button',name='Place order').click()
+ page.get_by_role('heading',name='Your order is placed!').wait_for()
+ page.goto(base+'contact-us/')
+ for label,val in [('Name','Browser Customer'),('Email','browser@example.test'),('Message','Test support request')]:
+  page.get_by_label(label,exact=False).fill(val)
+ page.get_by_role('button',name='Send request').click()
+ page.get_by_text('Support request saved.',exact=False).wait_for()
+ page.goto(base+'admin/')
+ page.get_by_role('heading',name='Zumpon Admin').wait_for()
+ page.get_by_label('Email',exact=True).fill('admin@example.test')
+ page.get_by_label('Password',exact=True).fill('BrowserTest123!')
+ page.get_by_role('button',name='Sign in',exact=True).click()
+ page.get_by_role('heading',name='Store overview').wait_for()
+ page.get_by_role('button',name='Website CMS',exact=True).click()
+ page.get_by_role('button',name='+ Create',exact=True).click()
+ page.get_by_label('Title',exact=True).fill('Browser Size Guide')
+ page.get_by_label('Publication status').select_option('Active')
+ page.get_by_label('Page content',exact=False).fill('Measure carefully.')
+ page.get_by_label('Meta title',exact=True).fill('Browser Size Guide | Zumpon')
+ page.get_by_role('button',name='Save changes').click()
+ page.get_by_text('Changes saved and published according to status.').wait_for()
+ page.get_by_role('button',name='URL registry').click()
+ page.get_by_role('link',name='/browser-size-guide/').wait_for()
+ page.goto(base+'browser-size-guide/')
+ page.get_by_role('heading',name='Browser Size Guide').wait_for()
+ assert page.title()=='Browser Size Guide | Zumpon'
+ page.goto(base+'men/jeans/baggy/')
+ assert page.locator('details').count()==10
+ page.goto(base+'blog/category/fashion/')
+ page.get_by_role('heading',name='Fashion',exact=True).wait_for()
+ page.set_viewport_size({'width':390,'height':844})
+ page.goto(base)
+ page.get_by_role('heading',name='Popular products').wait_for()
+ assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+2')
+ assert not errors,errors
+ print('Browser checkout, support, admin CMS, routes and mobile PASS',flush=True)
+ b.close()
