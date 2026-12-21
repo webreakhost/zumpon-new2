@@ -16,7 +16,29 @@ const userOrders=(s,u)=>s.orders.filter(o=>o.customerId===u.id).map(o=>({id:o.id
 const viewProduct=(s,p)=>{const reviews=s.reviews.filter(r=>r.productId===p.id&&r.status==='Published'),distribution={1:0,2:0,3:0,4:0,5:0};for(const r of reviews)distribution[r.rating]++;return {...publicProduct(s,p),reviewDemo:{distribution,examples:reviews.map(r=>({rating:r.rating,headline:r.headline,body:r.comment}))}}};
 const available=(s,p)=>availableProduct(p,s);
 const pinOk=(s,pin)=>/^[1-9]\d{5}$/.test(pin)&&(!s.settings.pinPrefixes.trim()||s.settings.pinPrefixes.split(',').some(x=>pin.startsWith(x.trim())));
+
+
 const vendorSummary=(s,v)=>({id:v.id,shopName:v.shopName,contactName:v.contactName,email:s.users.find(u=>u.id===v.userId)?.email||'',phone:v.phone,city:v.city,state:v.state,gstin:v.gstin,description:v.description,status:v.status,note:v.note||'',joined:v.joined});
+
+
+function getTrustedOrigins() {
+  const configured = process.env.TRUSTED_ORIGINS || '';
+
+  return new Set(
+    configured
+      .split(',')
+      .map((origin) => origin.trim())
+      .filter(Boolean)
+      .map((origin) => {
+        try {
+          return new URL(origin).origin;
+        } catch {
+          throw new Error(`Invalid trusted origin: ${origin}`);
+        }
+      })
+  );
+}
+
 function adminView(s){return {vendors:s.vendors.map(v=>vendorSummary(s,v)),products:s.products,categories:s.categories,orders:s.orders,customers:s.users.filter(u=>u.role==='customer').map(u=>({id:u.id,name:u.name,email:u.email,joined:u.joined.slice(0,10),status:'Active'})),banners:s.banners,coupons:s.coupons,reviews:s.reviews,tickets:s.tickets,newsletter:s.newsletter,settings:s.settings,pages:s.pages,blogs:s.blogs,blogCategories:s.blogCategories,brands:s.brands,site:s.site,media:s.media,urls:routes(s,{includeDrafts:true}),redirects:s.redirects}}
 function adminChange(s,kind,item,remove){
  if(kind==='categories'){changeCategory(s,item,remove);return}if(['pages','blogs','blogCategories','brands'].includes(kind)){changeContent(s,kind,item,remove);return}
@@ -49,8 +71,20 @@ export function bootstrapAdmin(store,{email:address=process.env.ADMIN_EMAIL,pass
  if(!email(address)||!passwordOk(password)||password.length<12)throw Error('Set valid ADMIN_EMAIL and ADMIN_PASSWORD (12+ characters).');
  store.write(s=>{if(s.users.some(u=>u.role==='admin'))return;if(s.users.some(u=>u.email===norm(address)))throw Error('Admin email already used by customer');s.users.push({id:id(),email:norm(address),name:'Store Admin',role:'admin',joined:now(),...hashPassword(password),profile:{name:'Store Admin',phone:''},addresses:[]})});
 }
-export function createStoreApi(store,{developmentReset=false,secureCookies=false,mailWebhook=process.env.MAIL_WEBHOOK_URL,mailSecret=process.env.MAIL_WEBHOOK_SECRET,publicUrl=process.env.PUBLIC_URL||'http://localhost:3001'}={}){
- const rate=new Map();
+// export function createStoreApi(store,{developmentReset=false,secureCookies=false,mailWebhook=process.env.MAIL_WEBHOOK_URL,mailSecret=process.env.MAIL_WEBHOOK_SECRET,publicUrl=process.env.PUBLIC_URL||'http://localhost:3001'}={}){
+//  const rate=new Map();
+
+
+
+export function createStoreApi(store, {
+  developmentReset = false,
+  secureCookies = false,
+  mailWebhook = process.env.MAIL_WEBHOOK_URL,
+  mailSecret = process.env.MAIL_WEBHOOK_SECRET,
+  publicUrl = process.env.PUBLIC_URL || 'http://localhost:3001'
+} = {}) {
+  const rate = new Map();
+  const trustedOrigins = getTrustedOrigins();
  function throttle(req,key,limit=30){const t=Date.now();if(rate.size>5000){for(const [k,v] of rate)if(v.until<t)rate.delete(k);if(rate.size>5000)fail(503,'Try again later')};const k=req.socket.remoteAddress+':'+key;const entry=rate.get(k);if(entry&&entry.until>t){if(++entry.count>limit)fail(429,'Too many requests; try again later')}else rate.set(k,{count:1,until:t+60000})}
  function sid(req){return /(?:^|;\s*)zumpon_session=([a-f0-9]{64})(?:;|$)/.exec(req.headers.cookie||'')?.[1]||''}
  function session(s,req){const ss=s.sessions.find(x=>x.hash===digest(sid(req))&&x.expires>Date.now());return ss&&s.users.find(u=>u.id===ss.userId)}
@@ -60,7 +94,36 @@ export function createStoreApi(store,{developmentReset=false,secureCookies=false
  const methods=['GET','POST','PUT','DELETE'];
  return async function handle(req,res,url,json,getBody){
   const route=url.pathname,method=req.method;if(!methods.includes(method))fail(405,'Method not allowed');
-  if(method!=='GET'){if(req.headers.origin&&req.headers.origin!==('http://'+req.headers.host)&&req.headers.origin!==('https://'+req.headers.host))fail(403,'Origin not allowed');if(method!=='DELETE'&&!String(req.headers['content-type']).startsWith('application/json'))fail(415,'JSON required')}
+  
+//   if(method!=='GET'){if(req.headers.origin&&req.headers.origin!==('http://'+req.headers.host)&&req.headers.origin!==('https://'+req.headers.host))fail(403,'Origin not allowed');if(method!=='DELETE'&&!String(req.headers['content-type']).startsWith('application/json'))fail(415,'JSON required')}
+
+if (method !== 'GET') {
+  const origin = req.headers.origin;
+
+  // Validate browser requests against explicitly trusted origins.
+  if (origin) {
+    let normalizedOrigin;
+
+    try {
+      normalizedOrigin = new URL(origin).origin;
+    } catch {
+      fail(403, 'Invalid origin');
+    }
+
+    if (!trustedOrigins.has(normalizedOrigin)) {
+      fail(403, 'Origin not allowed');
+    }
+  }
+
+  if (
+    method !== 'DELETE' &&
+    !String(req.headers['content-type'] || '').startsWith('application/json')
+  ) {
+    fail(415, 'JSON required');
+  }
+}
+  
+  
   const b=method==='POST'||method==='PUT'||method==='DELETE'?await getBody(req):{};if(!b||typeof b!=='object'||Array.isArray(b))fail(400,'Invalid body');
   if(route.startsWith('/api/auth/')){
    const action=route.split('/').pop();
